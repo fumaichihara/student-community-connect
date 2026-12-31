@@ -1,11 +1,3 @@
-// 掲載案件・インターンデータ
-// 新しい案件を追加する場合は、この配列にオブジェクトを1件追加するだけでOK。
-// 一覧ページ・検索フィルター・トップページのピックアップに自動反映されます。
-
-export const JOB_TYPES = ['すべて', '営業', 'SNS運用', 'マーケティング', '企画・広報', 'その他']
-export const WORK_STYLES = ['すべて', 'フルリモート', 'ハイブリッド', '対面']
-export const DURATIONS = ['すべて', '短期（〜3ヶ月）', '中期（3〜6ヶ月）', '長期（6ヶ月〜）']
-
 export const projects = [
   {
     id: 'prj-001',
@@ -60,16 +52,3 @@ export const projects = [
     tags: ['SNS運用', 'フルリモート', '短期'],
   },
 ]
-
-export function filterProjects({ jobType, workStyle, duration, keyword } = {}) {
-  return projects.filter((p) => {
-    if (jobType && jobType !== 'すべて' && p.jobType !== jobType) return false
-    if (workStyle && workStyle !== 'すべて' && p.workStyle !== workStyle) return false
-    if (duration && duration !== 'すべて' && p.duration !== duration) return false
-    if (keyword) {
-      const q = keyword.trim().toLowerCase()
-      if (q && !`${p.title} ${p.company} ${p.summary}`.toLowerCase().includes(q)) return false
-    }
-    return true
-  })
-}
