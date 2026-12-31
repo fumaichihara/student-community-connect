@@ -1,1 +1,9 @@
-{"framework":null,"buildCommand":"npm run build","outputDirectory":"dist","cleanUrls":true}
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/interviews", "destination": "/about", "permanent": true }
+  ]
+}

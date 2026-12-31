@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520">
 <defs>
 <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#bdbeb3"/></pattern>
-<g id="person" stroke="#182420" stroke-linecap="round" stroke-linejoin="round">
+<g id="person" stroke="#19376d" stroke-linecap="round" stroke-linejoin="round">
 <path d="M-8 -72L-11 -36L-31 -5M6 -72L15 -38L31 -3" fill="none" stroke-width="15"/>
 <path d="M-33 0h14M30 0h14" stroke-width="8"/>
 <path d="M-13 -116Q0 -126 13 -117L18 -65H-20Z" fill="currentColor" stroke-width="3"/>
@@ -11,18 +11,18 @@
 <path d="M-9 -124Q-27 -147 -5 -152Q9 -156 17 -143L-3 -140Z"/>
 </g></defs>
 <path fill="url(#dots)" d="M5 70H590V455H5Z"/>
-<circle cx="332" cy="182" r="151" fill="#ff5428"/>
-<g stroke="#19221f" stroke-width="3" stroke-linejoin="round">
-<path fill="#19221f" d="M18 362L255 225L376 295L139 433L139 476L18 406Z"/>
+<circle cx="332" cy="182" r="151" fill="#ffd700"/>
+<g stroke="#19376d" stroke-width="3" stroke-linejoin="round">
+<path fill="#19376d" d="M18 362L255 225L376 295L139 433L139 476L18 406Z"/>
 <path fill="#fff" d="M18 362L255 225L376 295L139 433Z"/>
-<path fill="#ff5428" d="M139 433L376 295V339L139 476Z"/>
-<path fill="#19221f" d="M286 230L461 129L582 199L407 300V344L286 274Z"/>
+<path fill="#ffd700" d="M139 433L376 295V339L139 476Z"/>
+<path fill="#19376d" d="M286 230L461 129L582 199L407 300V344L286 274Z"/>
 <path fill="white" d="M286 230L461 129L582 199L407 300Z"/>
-<path fill="#ff5428" d="M407 300L582 199V243L407 344Z"/>
+<path fill="#ffd700" d="M407 300L582 199V243L407 344Z"/>
 <path d="M60 362L168 300M81 374L189 312M102 386L210 324M123 398L231 336M462 224L538 180" fill="none"/>
 </g>
-<ellipse cx="235" cy="303" rx="64" ry="13" fill="#19221f" opacity=".14"/>
-<ellipse cx="424" cy="226" rx="65" ry="13" fill="#19221f" opacity=".14"/>
+<ellipse cx="235" cy="303" rx="64" ry="13" fill="#19376d" opacity=".14"/>
+<ellipse cx="424" cy="226" rx="65" ry="13" fill="#19376d" opacity=".14"/>
 <use href="#person" transform="translate(227 299) scale(1.22)" color="#fcf9ea"/>
-<use href="#person" transform="translate(416 222) scale(-1.12 1.12)" color="#94c3b5"/>
-<g fill="none" stroke="#19221f" stroke-width="4" stroke-linecap="round"><path d="M300 110l-18 -22M319 102V72M338 103l13 -20M95 190v42M74 211h42M487 379v44M465 401h44"/></g></svg>
+<use href="#person" transform="translate(416 222) scale(-1.12 1.12)" color="#9abdf0"/>
+<g fill="none" stroke="#19376d" stroke-width="4" stroke-linecap="round"><path d="M300 110l-18 -22M319 102V72M338 103l13 -20M95 190v42M74 211h42M487 379v44M465 401h44"/></g></svg>

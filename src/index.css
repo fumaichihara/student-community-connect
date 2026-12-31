@@ -3,13 +3,13 @@
 }
 body {
   margin: 0;
-  color: #19221f;
+  color: #19376d;
   font:
-    16px/1.95 Arial,
+    16px/1.95 "Noto Sans JP",
     "Yu Gothic",
     Meiryo,
     sans-serif;
-  --accent: #ed4921;
+  --accent: #19376d;
   --pad: max(6vw, (100vw - 1200px)/2);
   overflow-wrap: anywhere;
 }
@@ -21,7 +21,7 @@ a {
 a:hover,
 summary:hover,
 [aria-current] {
-  color: #b53310;
+  color: #2c5aa0;
 }
 header,
 nav,
@@ -48,30 +48,25 @@ header {
   position: relative;
 }
 .brand {
-  font: 1000 27px Arial;
+  font:
+    700 26px "Space Grotesk",
+    Arial,
+    sans-serif;
   letter-spacing: -1px;
-  gap: 10px;
-}
-i {
-  width: 31px;
-  height: 31px;
-  border: 8px solid var(--accent);
-  border-right-color: transparent;
-  border-radius: 100%;
-  transform: rotate(-30deg);
+  gap: 6px;
 }
 header details {
   display: none;
 }
 nav a:last-child,
 .btn {
-  background: #19221f;
+  background: #19376d;
   color: white;
   padding: 11px 24px;
   border-radius: 6px;
 }
 .hero {
-  background: #f7f6f0;
+  background: #f5f7fb;
   padding-block: 72px;
   justify-content: space-between;
 }
@@ -89,7 +84,7 @@ img {
   height: auto;
 }
 small {
-  color: #b53410;
+  color: #19376d;
   font: bold 13px Arial;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -117,7 +112,7 @@ h1 span,
 }
 p {
   max-width: 46em;
-  color: #45504d;
+  color: #384d70;
   margin: 0 0 22px;
 }
 .home p {
@@ -136,7 +131,7 @@ footer div {
   justify-content: space-between;
   min-width: 185px;
   font-size: 15px;
-  border: 1px solid #19221f;
+  border: 1px solid #19376d;
 }
 .btn span,
 .inline span {
@@ -150,8 +145,8 @@ footer div {
 .btn:hover,
 nav a:last-child:hover {
   color: white;
-  background: #bc3815;
-  border-color: #bc3815;
+  background: #2c5aa0;
+  border-color: #2c5aa0;
 }
 .body {
   padding-block: 68px 94px;
@@ -197,7 +192,7 @@ section details {
   margin: 24px 0;
 }
 footer {
-  background: #19221f;
+  background: #19376d;
   color: white;
   padding-block: 48px;
   font-size: 14px;
@@ -207,9 +202,9 @@ footer div {
   gap: 12px 24px;
 }
 footer a:hover {
-  color: #ff997a;
+  color: #ffd700;
 }
-@media (max-width: 1050px) {
+@media (max-width: 1180px) {
   header > nav {
     display: none;
   }
@@ -272,4 +267,25 @@ footer a:hover {
   body {
     font-size: 15px;
   }
+}
+::selection,
+header nav a:last-child,
+.home .actions a:first-child {
+  background: #ffd700;
+  color: #19376d;
+}
+header nav a:last-child:hover,
+.home .actions a:first-child:hover {
+  background: #e6c200;
+  color: #102a57;
+}
+small:before {
+  background: #ffd700;
+  height: 4px;
+}
+footer [aria-current] {
+  color: #ffd700;
+}
+.body > .btn + p {
+  margin-top: 24px;
 }

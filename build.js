@@ -1,7 +1,6 @@
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { SITE } from "./src/data/site.js";
-import { projects } from "./src/data/projects.js";
 
 const email = SITE.contactEmail;
 const link = (url, text, style = "btn") =>
@@ -14,48 +13,70 @@ const mail = (topic, label = "メールで相談する") =>
 const apply = link(SITE.googleFormUrlDirect, "参加フォームを開く");
 const activities = [
   [
-    "企業インタビュー",
-    "学生が経営者や働く人に、仕事の進め方やキャリアの選び方を聞く企画です。",
-    "/interviews",
+    "キャリア講座",
+    "就職活動の進め方や仕事の選び方を、人事経験者や社会人から学びます。",
+    "/students",
   ],
   [
-    "インターン・案件",
-    "営業やSNS運用など、学生が企業の仕事に取り組むプロジェクトの掲載例を紹介します。",
-    "/projects",
+    "企業との交流",
+    "企業の方から事業や一日の働き方を聞き、興味のある職種について質問する機会をつくります。",
+    "/business",
   ],
   [
     "学生同士の学び合い",
-    "講座や定例ミーティングで仕事の基礎を学び、実践で得た気づきを仲間と共有します。",
-    "/students",
+    "講座や定例ミーティングで得た気づきを仲間と共有し、次に学びたいことを考えます。",
+    "/join",
   ],
 ];
 const topics = [
   [
-    "取材・採用広報",
-    "学生に伝えたい事業や職種、取材候補の方をお知らせください。学生が日々の仕事をイメージできる質問を一緒に考えます。",
+    "インターン・案件掲載",
+    "学生向けに募集情報を掲載したい企業の方は、仕事内容、期間、勤務地、報酬など、決まっている条件をお知らせください。",
   ],
   [
-    "インターン・案件の掲載",
-    "学生に任せたい業務、期間、働く場所、報酬など、決まっている条件から掲載内容をご相談いただけます。",
+    "イベント・講義での協業",
+    "学生向けのイベントや講義を一緒に企画しませんか。対象やテーマを伺い、プログラムや当日の役割分担を相談します。",
   ],
   [
-    "イベント・講座の協業",
-    "社員と学生の座談会や仕事を体験する講座など、テーマや開催時期に合わせて企画を考えます。",
+    "学生人材の受け入れ・紹介の相談",
+    "学生に任せたい仕事や受け入れ体制をお聞かせください。紹介をご希望の場合も、対応できる範囲を個別に確認します。",
   ],
   [
-    "学生人材の受け入れ",
-    "どんな学生と出会いたいか、どのような役割を期待しているかをお聞かせください。学生との接点のつくり方をご相談いただけます。",
+    "講義・登壇（CONNECT EXPOなど）",
+    "社員や人事の方が仕事やキャリアを学生に語る個別講義や、複数の企業が仕事やインターンを紹介する合同イベント「CONNECT EXPO」への登壇についてご相談いただけます。",
+  ],
+];
+const members = [
+  [
+    "市原 楓真",
+    "代表",
+    "運営全体を統括し、企業との商談や連携企画、収支の管理を担当しています。",
+  ],
+  [
+    "多田 稜平",
+    "副代表",
+    "マーケティングと学生募集を担当し、InstagramやTikTokで活動を発信しています。",
+  ],
+  [
+    "小林 仁",
+    "副代表",
+    "講座の企画・運営を担当し、講師や登壇企業と内容を調整しています。",
+  ],
+  [
+    "山田 寛",
+    "メンター・アドバイザー",
+    "企業との商談や対外連絡の進め方、コミュニティの運営について助言しています。",
   ],
 ];
 const rows = (items) =>
   items
     .map(
       ([title, body, url], i) =>
-        `<article><small>0${i + 1}</small><h2>${title}</h2><div><p>${body}</p>${url ? link(url, "詳しく見る", "inline") : mail(title, title + "について相談")}</div></article>`,
+        `<article><small>0${i + 1}</small><h2>${title}</h2><div><p>${body}</p>${url ? link(url, "詳しく見る", "inline") : mail(title, "この内容でメールを作成")}</div></article>`,
     )
     .join("");
 const intro =
-  "CONNECTは、大学1・2年生を中心に、企業への取材やインターンを通じて仕事を学ぶ学生コミュニティです。";
+  "CONNECTは、大学1・2年生を中心に、キャリア講座や企業との交流を通じて仕事を学ぶ学生コミュニティです。";
 const address = `<p>メールアプリが開かない場合は、こちらの宛先にお送りください。<br><strong>${email}</strong></p>`;
 const pages = {
   "": [
@@ -77,15 +98,23 @@ const pages = {
   students: [
     "For Students",
     "学生の方へ",
-    "興味のある仕事を見つけたら、働く人に話を聞き、仲間と学びながら実務に挑戦できます。大学1・2年生を中心に活動しています。",
+    "興味のある仕事を見つけたら、働く人に話を聞き、仲間と学びながら将来の働き方を考えられます。大学1・2年生を中心に活動しています。",
     link("/join", "参加方法を見る") +
-      link("/projects", "掲載例を見る", "btn outline"),
+      link("/projects", "掲載状況を見る", "btn outline"),
     rows([
-      activities[0],
-      activities[1],
+      [
+        "講座で学ぶ",
+        "就職活動の進め方を知り、自分が関心を持つ仕事やその理由を整理します。",
+        "/join",
+      ],
+      [
+        "社会人に質問する",
+        "一日の過ごし方や入社前後の印象の違いを聞いて、働く姿を具体的に思い描きます。",
+        "/join",
+      ],
       [
         "仲間と振り返る",
-        "たとえば営業なら、提案のどこに相手が関心を持ったかを共有し、次の商談で試すことを考えます。",
+        "講座で気になったことを仲間と共有し、次に調べたい業界や職種を考えます。",
         "/join",
       ],
     ]),
@@ -104,39 +133,30 @@ const pages = {
       [
         "運営体制",
         "企業との企画を進める企業連携、学生の学びを支える登壇・講義、活動を発信するマーケティングの3部門で運営しています。",
-        "/contact",
+        "/members",
       ],
     ]),
   ],
-  interviews: [
-    "Interviews",
-    "企業インタビュー企画",
-    "学生が経営者や社員の方に、入社のきっかけや日々の判断について聞く企画です。",
-    mail("企業インタビュー", "取材について相談する"),
-    rows([
-      [
-        "仕事を知る",
-        "「昨日はどんな一日でしたか」「お客様からよく受ける相談は何ですか」。具体的な場面から仕事内容を掘り下げます。",
-        "/students",
-      ],
-      [
-        "取材をご希望の企業へ",
-        "学生に伝えたいテーマとお話しいただける方、公開できる範囲をお知らせください。",
-        "/business",
-      ],
-    ]),
+  members: [
+    "Our Team",
+    "メンバー紹介",
+    "CONNECTの運営を担うメンバーと、それぞれの担当をご紹介します。",
+    link("/about", "CONNECTについて"),
+    members
+      .map(
+        ([name, role, text], i) =>
+          `<article><small>0${i + 1}</small><h2>${name}</h2><div><b>${role}</b><p>${text}</p></div></article>`,
+      )
+      .join("") + link("/contact", "運営へのお問い合わせ"),
   ],
   projects: [
     "Projects",
-    "掲載インターン・案件",
-    "以下は過去の掲載例です。期間や勤務形態は掲載時の情報です。現在の募集状況は案件ごとにメールでご確認ください。",
-    "",
-    projects
-      .map(
-        (p) =>
-          `<section><small>掲載例　/　${p.jobType}</small><h2>${p.company}</h2><b>${p.duration}　${p.workStyle}　${p.location}</b><p>${p.summary}</p><details><summary>業務内容と対象者を見る</summary><ul>${p.details.tasks.map((t) => "<li>" + t + "</li>").join("")}</ul>対象者　${p.details.idealCandidate.join("、")}</details>${mail(p.company + " " + p.jobType + "の募集状況", "募集状況を確認する")}</section>`,
-      )
-      .join("") + address,
+    "インターン・案件",
+    "現在、掲載中のインターン・案件はありません。",
+    link("/students", "学生向けの活動を見る"),
+    "<h2>掲載をご希望の企業の方へ</h2><p>仕事内容や受け入れ時期など、決まっている内容からご相談ください。</p>" +
+      mail("インターン・案件掲載", "掲載について相談する") +
+      address,
   ],
   join: [
     "Join",
@@ -169,14 +189,24 @@ const pages = {
     "",
   ],
 };
-const brand = '<a class="brand" href="/"><i></i>CONNECT</a>';
+const brand =
+  '<a class="brand" href="/">CONNECT<svg aria-hidden="true" width="44" height="20" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/><path opacity=".7" d="m23 6 6 6-6 6"/><path opacity=".4" d="m37 6 6 6-6 6"/></svg></a>';
+import { rmSync } from "node:fs";
+rmSync("dist/interviews.html", { force: true });
 mkdirSync("dist", { recursive: true });
 for (const file of ["index.css", "bridge.svg"])
   copyFileSync("src/" + file, "dist/" + file);
 for (const [key, [en, title, description, actions, content]] of Object.entries(
   pages,
 )) {
-  const nav = ["about", "business", "students", "projects", "contact"]
+  const nav = [
+    "about",
+    "members",
+    "business",
+    "students",
+    "projects",
+    "contact",
+  ]
     .map(
       (k) =>
         `<a href="/${k}" ${key === k ? 'aria-current="page"' : ""}>${pages[k][1]}</a>`,
@@ -184,16 +214,20 @@ for (const [key, [en, title, description, actions, content]] of Object.entries(
     .join("");
   writeFileSync(
     "dist/" + (key || "index") + ".html",
-    `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${key ? title + " | " : ""}${SITE.orgName}</title><meta name="description" content="${description}"><link rel="stylesheet" href="/index.css">
+    `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${key ? title + " | " : ""}${SITE.orgName}</title><meta name="description" content="${description}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap"><link rel="stylesheet" href="/index.css">
  <header>${brand}<nav>${nav}</nav><details><summary>メニュー</summary><nav>${nav}</nav></details></header>
  <main><div class="hero ${key ? "" : "home"}"><div><small>${en}</small><h1>${title}</h1><p>${description}</p><div class="actions">${actions}</div></div>${key ? "" : '<img src="/bridge.svg" alt="" width="600" height="520">'}</div>
  <div class="body">${content}</div></main>
- <footer>${brand}<div>${nav}<a href="/interviews">企業インタビュー</a><a href="/join">参加方法</a><a href="/privacy">プライバシーポリシー</a></div><div>${SITE.sns.map((s) => link(s.href, s.name, "social")).join("")}</div></footer></html>`,
+ <footer>${brand}<div>${nav}<a href="/join">参加方法</a><a href="/privacy">プライバシーポリシー</a></div><div>${SITE.sns.map((s) => link(s.href, s.name, "social")).join("")}</div></footer></html>`,
   );
 }
 if (process.argv.includes("--serve")) {
   createServer((req, res) => {
     const path = req.url.split("?")[0].slice(1).replace(/\/$/, "");
+    if (path === "interviews") {
+      res.writeHead(308, { Location: "/about" });
+      return res.end();
+    }
     const asset = ["index.css", "bridge.svg"].includes(path);
     const valid = Object.hasOwn(pages, path) && path !== "404";
     res.writeHead(valid || asset ? 200 : 404, {
